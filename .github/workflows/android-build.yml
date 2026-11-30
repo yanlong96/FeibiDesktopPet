@@ -26,7 +26,11 @@ jobs:
       - name: Extract project
         run: |
           unzip FeibiDesktopPet.zip -d source
-
+        
+      - name: Align Java version
+        run: |
+          cd source/FeibiDesktopPet
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle.kts
       - name: Build APK
         run: |
           cd source/FeibiDesktopPet
